@@ -51,6 +51,8 @@ const I18N = {
     "project.p4desc": "Aplikasi menyembunyikan pesan menggunakan catur sebagai media steganografi.",
     "project.p5desc": "Aplikasi website yang berfokus pada pengembangan diri serta gamifikasi RPG.",
     "project.p6desc": "Aplikasi game development berbasis cross platform menggunakan Godot.",
+    "project.p7desc":
+      "Kumpulan game edukasi 2D / 3D untuk web, desktop, dan mobile — dari kuis dan permainan motorik sampai RPG naratif dan game dengan Computer Vision.",
 
     "awards.title": "Penghargaan &amp; Pencapaian",
     "awards.d1":
@@ -132,6 +134,8 @@ const I18N = {
     "project.p4desc": "An application that hides messages inside a chess game as a steganographic medium.",
     "project.p5desc": "A website focused on self-development with RPG-style gamification.",
     "project.p6desc": "A cross-platform game development project built with Godot.",
+    "project.p7desc":
+      "A collection of 2D / 3D educational games for web, desktop, and mobile — from quizzes and motor-skill games to narrative RPGs and Computer Vision games.",
 
     "awards.title": "Awards &amp; Recognition",
     "awards.d1":
