@@ -7,10 +7,34 @@
 <title>Portfolio</title>
 <link rel="icon" type="image/png" href="assets/img/arerumi-favicon.png" />
 <meta name="theme-color" content="#FFF8E7" />
-<script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="assets/css/style.css" />
+<script>
+  document.documentElement.classList.add("js");
+  // opening animation: only when arriving from outside, never on back/forward, deep links or reduced motion
+  (function () {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var inside = document.referrer.indexOf(location.origin + "/") === 0;
+    var back = nav && nav.type === "back_forward";
+    if (inside || back || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("intro-on");
+  })();
+</script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261230" />
 </head>
 <body>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-panel back left"></div>
+    <div class="intro-panel back right"></div>
+    <div class="intro-panel front left"></div>
+    <div class="intro-panel front right"></div>
+    <div class="intro-logo">
+      <svg class="intro-burst" viewBox="0 0 400 400"><path d="M200 48V12M308 92l25-25M352 200h36M308 308l25 25M200 352v36M92 308l-25 25M48 200H12M92 92 67 67" fill="none" stroke="#2A2140" stroke-width="11" stroke-linecap="round" /></svg>
+      <img src="assets/img/arerumi-sticker.webp" width="700" height="525" alt="" fetchpriority="high" />
+      <svg class="intro-star s1"><use href="#i-star" /></svg>
+      <svg class="intro-star s2"><use href="#i-spark" /></svg>
+      <svg class="intro-star s3"><use href="#i-star" /></svg>
+    </div>
+  </div>
 
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-cloud" viewBox="0 0 156 88"><path d="M34 80C6 80 4 46 32 43 31 15 70 8 82 30c15-15 44-7 42 17 28-1 28 33 2 33Z" fill="#fff" stroke="#2A2140" stroke-width="4" stroke-linejoin="round"/><path d="M48 46q2-12 14-14" fill="none" stroke="#7CD0FF" stroke-width="5" stroke-linecap="round"/></symbol>
@@ -636,6 +660,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/app.js?v=20261230"></script>
 </body>
 </html>

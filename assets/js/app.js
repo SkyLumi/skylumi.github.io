@@ -368,10 +368,44 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 
 /* ---------------------------------------------------------
-   3. Scroll reveal + counters
+   3. Opening animation, scroll reveal + counters
    --------------------------------------------------------- */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Runs `ready` once the rectangles start to part, or straight away without an intro.
+   Any click, key or scroll skips ahead. */
+function playIntro(ready) {
+  const root = document.documentElement;
+  const intro = document.getElementById("intro");
+  if (!intro || !root.classList.contains("intro-on")) {
+    intro?.remove();
+    ready();
+    return;
+  }
+
+  const skipOn = ["pointerdown", "keydown", "wheel", "touchmove"];
+  let opened = false;
+  function open() {
+    if (opened) return;
+    opened = true;
+    skipOn.forEach((type) => window.removeEventListener(type, open));
+    intro.classList.add("is-open");
+    setTimeout(ready, 450);
+    setTimeout(() => {
+      intro.remove();
+      root.classList.remove("intro-on");
+    }, 1150);
+  }
+  skipOn.forEach((type) => window.addEventListener(type, open, { passive: true }));
+
+  // wait for the logo, but not for long on a slow connection
+  const logo = intro.querySelector("img");
+  Promise.race([logo.decode().catch(() => {}), new Promise((done) => setTimeout(done, 1500))]).then(() => {
+    intro.classList.add("is-pop");
+    setTimeout(open, 1450);
+  });
+}
 
 if (!reduceMotion) {
   const revealObserver = new IntersectionObserver(
@@ -395,7 +429,7 @@ if (!reduceMotion) {
     { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
   );
 
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  playIntro(() => document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el)));
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
 }

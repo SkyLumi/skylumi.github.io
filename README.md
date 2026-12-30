@@ -34,4 +34,6 @@ Tautan kontak ada di `index.html`, section `#contact` dan footer.
 - Tanpa emoji; ilustrasi SVG inline, palet cream + kuning/pink/biru/mint/oranye.
 - Maskot hero digambar ulang dari logo AreRumi; `arerumi-logo.webp` dan `arerumi-favicon.png` dari logo asli.
 - Header beranda hanya memuat dua tautan: About dan Project. Galeri game dibuka dari kartu di section Proyek.
+- Animasi pembuka (logo AreRumi muncul, lalu persegi kiri-kanan menjauh) hanya di beranda, saat datang dari luar situs. Klik, tombol, atau gulir untuk melewati.
+- Kalau `style.css` atau `app.js` berubah, naikkan `?v=` di `index.html` supaya tidak tertahan cache.
 - Animasi dimatikan otomatis saat `prefers-reduced-motion` aktif.

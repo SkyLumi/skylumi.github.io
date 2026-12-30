@@ -768,6 +768,60 @@ body:has(.lb[open]) { overflow: hidden; }
 @keyframes drift   { to { transform: translateX(46px); } }
 @keyframes twinkle { 50% { transform: scale(0.72) rotate(18deg); } }
 
+/* ---------- opening: the AreRumi logo pops, then the rectangles part ---------- */
+
+.intro { display: none; }
+.intro-on .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: intro-gone 0s 7s forwards;   /* never trap the page if the script fails */
+}
+
+/* wider than half the screen, so the wind-up before the slide never shows a gap */
+.intro-panel { position: absolute; inset-block: -4px; width: 62%; border: 4px solid var(--ink); }
+.intro-panel.left  { right: 50%; margin-right: -2px; }
+.intro-panel.right { left: 50%; margin-left: -2px; }
+.intro-panel.front.left  { background: var(--pink); }
+.intro-panel.front.right { background: var(--sky); }
+.intro-panel.back.left   { background: var(--yellow); }
+.intro-panel.back.right  { background: var(--mint); }
+
+.intro-logo { position: relative; width: min(66vw, 54vh, 400px); }
+.intro-logo img { display: block; width: 100%; height: auto; transform: scale(0); transform-origin: 50% 85%; }
+.intro-burst { position: absolute; left: 50%; top: 50%; width: 158%; aspect-ratio: 1; translate: -50% -50%; transform: scale(0.4); opacity: 0; }
+.intro-star { position: absolute; width: 19%; aspect-ratio: 1; transform: scale(0); }
+.s1 { left: -11%; top: -8%; color: var(--yellow); }
+.s2 { right: -5%; top: -10%; color: var(--paper); }
+.s3 { right: -13%; bottom: -5%; color: var(--orange); }
+
+.intro.is-pop .intro-logo img { animation: intro-pop 0.75s ease-out forwards; }
+.intro.is-pop .intro-burst { animation: intro-burst 0.5s 0.2s ease-out; }
+.intro.is-pop .intro-star { animation: intro-star 0.45s 0.3s var(--boing) forwards; }
+.intro.is-pop .s2 { animation-delay: 0.4s; }
+.intro.is-pop .s3 { animation-delay: 0.5s; }
+
+.intro.is-open { pointer-events: none; }
+.intro.is-open .intro-logo { transform: scale(0) rotate(-14deg); transition: transform 0.36s cubic-bezier(0.6, -0.5, 0.74, 0.05); }
+.intro.is-open .intro-panel { transition: transform 0.72s 0.2s cubic-bezier(0.6, -0.16, 0.24, 1); }
+.intro.is-open .intro-panel.back { transition-delay: 0.32s; }
+.intro.is-open .left  { transform: translateX(-102%); }
+.intro.is-open .right { transform: translateX(102%); }
+
+@keyframes intro-pop {
+  0%   { transform: scale(0); }
+  38%  { transform: scale(0.94, 1.22); }
+  56%  { transform: scale(1.14, 0.88); }
+  74%  { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes intro-burst { 30% { opacity: 1; } to { transform: scale(1); opacity: 0; } }
+@keyframes intro-star  { from { transform: scale(0) rotate(-90deg); } to { transform: scale(1); } }
+@keyframes intro-gone  { to { visibility: hidden; } }
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1180px) {
@@ -883,4 +937,5 @@ body:has(.lb[open]) { overflow: hidden; }
     transition: none !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+  .intro-on .intro { display: none; }
 }
