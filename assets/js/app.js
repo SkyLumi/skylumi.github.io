@@ -1,8 +1,6 @@
 /* =========================================================
-   Syahrial Rafky — interactions, i18n, 3D background
+   Portfolio — interactions, i18n, and the cartoon cat
    ========================================================= */
-
-import * as THREE from "./three.module.js";
 
 /* ---------------------------------------------------------
    1. Internationalisation (ID <-> EN)
@@ -10,53 +8,80 @@ import * as THREE from "./three.module.js";
 
 const I18N = {
   id: {
-    "meta.title": "Syahrial Rafky",
+    "meta.title": "Syahrial Rafky — Portofolio",
+    "a11y.home": "Syahrial Rafky, kembali ke atas",
+    "a11y.nav": "Navigasi utama",
+    "a11y.lang": "ID / EN, ganti bahasa ke Inggris",
 
     "nav.about": "Tentang",
     "nav.project": "Proyek",
 
     "hero.kicker": "PORTOFOLIO",
-    "hero.desc":
-      "Passionate Pentester, Website Developer dan Game Developer dengan pengalaman dalam berbagai teknologi. Menciptakan pengalaman digital yang aman, user experience, dan performance yang optimal.",
-    "hero.cta": "Lihat Karya Saya",
-    "hero.ctaContact": "Hubungi",
+    "hero.role": "Mahasiswa Teknologi Informasi&nbsp;&middot; Pengembang Game &amp; Perangkat Lunak",
+    "hero.tagline":
+      "Membangun sistem interaktif, dari game Godot hingga platform web Laravel, dengan fokus pada performa dan keamanan.",
+    "hero.ctaProject": "Lihat Proyek",
+    "hero.ctaAbout": "Kenali Saya",
     "hero.scroll": "Gulir untuk menjelajah",
 
-    "about.title": "Tentang Saya",
     "about.lead":
-      "Saya adalah Mahasiswa Teknologi Informasi Universitas Jember yang bersemangat untuk belajar dan mengembangkan keterampilan di bidang teknologi.",
-    "about.body": "Saya memiliki minat pada pengembangan web, game, dan Cybersecurity.",
-    "about.specTitle": "Spesialisasi",
-    "about.spec1": "Pentester dengan IDA, Ghidra, GDB, Burp Suite, dan Wireshark.",
-    "about.spec2": "Frontend Development dengan HTML, CSS, JavaScript, dan Tailwind Framework.",
-    "about.spec3":
-      "Backend Development dengan Laravel, Node.js, ASP.NET, dan Python, serta website development dengan Flutter.",
-    "about.stack": "Teknologi",
-    "about.nowTitle": "Saat Ini",
-    "about.now1": "Mahasiswa Teknologi Informasi, Universitas Jember",
-    "about.now2": "System administrator, Delta Kreatif",
-    "about.now3": "Asisten praktikum Sistem Operasi",
-    "about.now4": "Ketua Pelaksana Pembinaan CTF, UKM LAOS",
+      "Saya mahasiswa semester tujuh Teknologi Informasi Universitas Jember, fokus pada pengembangan game dan rekayasa web.",
+    "about.body":
+      "Pekerjaan saya mencakup keseluruhan alur: merancang sistem permainan di Godot dengan GDScript dan ekstensi C++, membangun platform web multi-peran dengan Laravel, serta meneliti keamanan aplikasi melalui skripsi kuantitatif tentang performa anti-cheat.",
+    "about.skills": "Keahlian",
+    "about.education": "Pendidikan",
+    "about.now": "sekarang",
+    "about.degree": "S1 Teknologi Informasi, Fakultas Ilmu Komputer",
+    "about.mbkmTitle": "Magang MBKM",
+    "about.mbkmMeta": "Pengembangan platform web manajemen proyek konstruksi",
+
+    "skill.game": "Pengembangan Game",
+    "skill.web": "Rekayasa Web",
+    "skill.sec": "Keamanan &amp; Riset",
+    "skill.secItems": "AES-GCM&nbsp;&middot; Analisis Statistik&nbsp;&middot; Penulisan Ilmiah",
+    "skill.tools": "Perkakas",
 
     "stats.a": "Proyek",
-    "stats.b": "Penghargaan",
-    "stats.c": "Pengalaman",
+    "stats.b": "Bidang",
+    "stats.c": "Semester",
 
-    "project.title": "Proyek Pilihan",
+    "project.lead": "Tiga karya pilihan yang mewakili minat saya pada permainan, web, dan keamanan.",
+    "project.p1kind": "Permainan",
     "project.p1desc":
-      "Permainan untuk melatih gerakan motorik anak yang dikhususkan pada anak berkebutuhan khusus. Meraih juara 2 Gemastik 2025 divisi UI/UX dan Finalis LIDM ITDP 2025.",
+      "Permainan puzzle top-down yang mengikuti Ahan dan robot pendampingnya, Solus, dalam misi mematikan superkomputer yang menguasai kota. Dibuat dengan Godot, dengan karya seni gambar tangan dan musik orisinal.",
+    "project.p1alt": "Sampul game Solus: Ahan memeluk robot Solus di bawah logo judul",
+    "project.p2kind": "Platform Web",
     "project.p2desc":
-      "Sistem persuratan desa dan otomatisasi surat berbasis mobile untuk mempermudah pengelolaan persuratan desa.",
-    "project.p3desc": "Aplikasi monitoring dan penyiraman otomatis tanaman secara realtime berbasis Android dan IoT.",
-    "project.p4desc": "Aplikasi menyembunyikan pesan menggunakan catur sebagai media steganografi.",
-    "project.p5desc": "Aplikasi website yang berfokus pada pengembangan diri serta gamifikasi RPG.",
-    "project.p6desc": "Aplikasi game development berbasis cross platform menggunakan Godot.",
-    "project.p7desc":
-      "Kumpulan game edukasi 2D / 3D untuk web, desktop, dan mobile — dari kuis dan permainan motorik sampai RPG naratif dan game dengan Computer Vision.",
+      "Platform manajemen proyek konstruksi yang dikembangkan selama magang MBKM. Memuat akses multi-peran, single sign-on OAuth eksternal, pelacakan termin pembayaran, dan penjadwalan proyek.",
+    "project.internal": "Proyek magang",
+    "project.p3kind": "Riset",
+    "project.p3title": "Anti-Cheat Godot",
+    "project.p3desc":
+      "Studi kuantitatif yang membandingkan performa dan ketahanan modul anti-cheat Godot antara implementasi GDScript dan GDExtension, mencakup proteksi memori, integritas berkas, dan enkripsi AES-GCM.",
+    "project.thesis": "Skripsi",
+
+    "works.title": "Karya Lain",
+    "works.g2alt": "Layar judul game: ilmuwan berjas lab yang terkejut, dikelilingi mamut, ikan biru, dan katak hijau",
+    "works.g2desc":
+      "Kecelakaan di laboratorium melempar seorang ilmuwan jutaan tahun ke masa lalu dan mengubahnya menjadi ikan kecil. Untuk kembali ke masa depan, ia harus berevolusi menjadi hewan-hewan lain dalam platformer piksel 2D ini.",
+    "works.g2credit":
+      "Karya tim untuk Gamevidia by Arkavidia 11.0. Program: Skylumi, Ayuma, krgtw. Aset 2D: Tamaeru, Riz.",
+    "works.link": "Lihat di itch.io",
+
+    "tag.design": "Desain",
+    "tag.stats": "Statistik",
+
+    "nav.awards": "Penghargaan",
+
+    "project.p7name": "Game Edukasi",
+    "project.p7desc": "Kumpulan game edukasi 2D / 3D untuk web, desktop, dan mobile — dari kuis dan permainan motorik sampai RPG naratif dan game dengan Computer Vision.",
+    "project.p7alt": "Kolase game edukasi: SOLUS, Gelembung Ajaib, Tangkap Rasa, dan UNWRITTEN",
 
     "awards.title": "Penghargaan &amp; Pencapaian",
-    "awards.d1":
-      "Penghargaan juara 2 pada tim Pecah Telor. Sebagai tim support, bertanggung jawab atas pengembangan website dan 4 game di dalamnya.",
+    "awards.second": "Juara 2",
+    "awards.runnerUp": "Juara Harapan&nbsp;1",
+    "awards.finalist": "Finalis",
+    "awards.d1": "Penghargaan juara 2 pada tim Pecah Telor. Sebagai tim support, bertanggung jawab atas pengembangan website dan 4 game di dalamnya.",
     "awards.d2": "Penghargaan juara 2 pada tim Gedebog Pisang.",
     "awards.d3": "Menjadi finalis dalam kompetisi LIDM divisi ITDP bersama tim Pecah Telor.",
     "awards.d4": "Penghargaan juara 2 pada tim Bismillah kategori Data Mining.",
@@ -74,72 +99,129 @@ const I18N = {
     "exp.locUnej": "Universitas Jember, Jawa Timur, Indonesia",
     "exp.eastJava": "Jawa Timur",
     "exp.t2": "Penelitian &mdash; Lab Infrastruktur Teknologi",
+    "exp.t5": "Teknologi Informasi",
     "exp.d1": "Menjadi sistem administrator website dan jurnal di Delta Kreatif.",
-    "exp.d2":
-      "Asisten praktikum dan pengajar Sistem Operasi untuk lebih dari 70 mahasiswa, serta melakukan penelitian dosen.",
-    "exp.d3":
-      "Mengajar cybersecurity tentang game hacking kepada anggota internal UKM dan menjadi Ketua Pelaksana Pembinaan CTF.",
-    "exp.d4":
-      "Membuat website UKM LAOS, mengajar Git kepada anggota internal UKM, dan menjadi Ketua Pelaksana Website Development Competition.",
+    "exp.d2": "Asisten praktikum dan pengajar Sistem Operasi untuk lebih dari 70 mahasiswa, serta melakukan penelitian dosen.",
+    "exp.d3": "Mengajar cybersecurity tentang game hacking kepada anggota internal UKM dan menjadi Ketua Pelaksana Pembinaan CTF.",
+    "exp.d4": "Membuat website UKM LAOS, mengajar Git kepada anggota internal UKM, dan menjadi Ketua Pelaksana Website Development Competition.",
     "exp.d5": "Mahasiswa aktif Teknologi Informasi Universitas Jember.",
     "exp.d6": "Kegiatan ekstrakurikuler musik, dengan peran sebagai music producer dan pianist.",
     "exp.d7": "Menyelesaikan pendidikan menengah atas dengan prestasi yang baik.",
 
     "contact.title": "Mari Bekerja Sama",
-    "contact.text":
-      "Tertarik untuk berkolaborasi, atau sekadar ingin mengobrol? Saya selalu terbuka untuk proyek menarik dan kesempatan kerja sama yang menantang.",
+    "contact.text": "Tertarik untuk berkolaborasi, atau sekadar ingin mengobrol? Saya selalu terbuka untuk proyek menarik dan kesempatan kerja sama yang menantang.",
 
+    "g.metaTitle": "Game Edukasi 2D / 3D — Syahrial Rafky",
+    "g.home": "Syahrial Rafky, kembali ke portofolio",
+    "g.kicker": "GAME DEVELOPMENT",
+    "g.title": "Game Edukasi 2D / 3D",
+    "g.lead": "Kumpulan game edukatif berbasis website, desktop, dan mobile. Materi kurikulum diterjemahkan menjadi mekanik permainan — dari kuis dan permainan motorik sampai RPG naratif dan game dengan deteksi gerakan kamera.",
+    "g.meta1": "24 tangkapan layar",
+    "g.cta": "Lihat Layanan",
+    "g.pdf": "Unduh Portofolio (PDF)",
+    "g.back": "&larr; Kembali ke portofolio",
+    "g.solusT": "SOLUS",
+    "g.solusS": "Game naratif 3D bertema edukasi — menu utama, eksplorasi ruang, dan sistem peta misi.",
+    "g.gelembungT": "Gelembung Ajaib",
+    "g.gelembungS": "Game edukasi anak bertema kebersihan — menu, pemilihan level, dan permainan.",
+    "g.tangkapRasaT": "Tangkap Rasa",
+    "g.tangkapRasaS": "Game motorik dan pengenalan rasa — menu, instruksi, dan permainan.",
+    "g.papanSeimbangT": "Papan Seimbang",
+    "g.papanSeimbangS": "Game keseimbangan dan koordinasi tangan — menu, instruksi, dan permainan.",
+    "g.kartuCocokT": "Kartu Cocok",
+    "g.kartuCocokS": "Game memori dan pencocokan kartu — menu, instruksi, dan permainan.",
+    "g.petaLevelT": "Peta Level &amp; Progres",
+    "g.petaLevelS": "Aplikasi pembelajaran interaktif: peta misi, level, dan rapor kompetensi siswa.",
+    "g.unwrittenT": "UNWRITTEN",
+    "g.unwrittenS": "Game 3D low-poly: menu utama dan eksplorasi dunia.",
+    "g.lainnyaT": "Game Lainnya",
+    "g.lainnyaS": "Eksplorasi ruang, mini-game kartu edukasi, dan berbagai prototipe permainan.",
+    "g.shot": "tangkapan layar",
+    "g.preview": "Pratinjau tangkapan layar",
+    "g.close": "Tutup",
+    "g.prev": "Sebelumnya",
+    "g.next": "Berikutnya",
+
+    "footer.title": "Mari membangun sesuatu.",
+    "footer.text": "Terbuka untuk kolaborasi di bidang pengembangan game, web, dan riset.",
     "footer.rights": "Seluruh hak cipta dilindungi.",
   },
 
   en: {
-    "meta.title": "Syahrial Rafky",
+    "meta.title": "Syahrial Rafky — Portfolio",
+    "a11y.home": "Syahrial Rafky, back to top",
+    "a11y.nav": "Main navigation",
+    "a11y.lang": "ID / EN, switch language to Indonesian",
 
     "nav.about": "About",
-    "nav.project": "Projects",
+    "nav.project": "Project",
 
     "hero.kicker": "PORTFOLIO",
-    "hero.desc":
-      "A passionate pentester, web developer and game developer with experience across a wide range of technologies — building digital experiences that are secure, usable and performant.",
-    "hero.cta": "View My Work",
-    "hero.ctaContact": "Contact",
+    "hero.role": "Informatics Engineering Student&nbsp;&middot; Game &amp; Software Developer",
+    "hero.tagline":
+      "Building interactive systems, from Godot games to Laravel web platforms, with a focus on performance and security.",
+    "hero.ctaProject": "View Project",
+    "hero.ctaAbout": "Get to Know Me",
     "hero.scroll": "Scroll to explore",
 
-    "about.title": "About Me",
     "about.lead":
-      "I am an Information Technology student at Universitas Jember with a strong drive to keep learning and growing my skills in technology.",
-    "about.body": "My interests span web development, games, and cybersecurity.",
-    "about.specTitle": "Specialisation",
-    "about.spec1": "Pentester using IDA, Ghidra, GDB, Burp Suite, and Wireshark.",
-    "about.spec2": "Frontend development with HTML, CSS, JavaScript, and the Tailwind framework.",
-    "about.spec3":
-      "Backend development with Laravel, Node.js, ASP.NET, and Python, plus website development with Flutter.",
-    "about.stack": "Technology",
-    "about.nowTitle": "Currently",
-    "about.now1": "Information Technology student, Universitas Jember",
-    "about.now2": "System administrator, Delta Kreatif",
-    "about.now3": "Operating Systems teaching assistant",
-    "about.now4": "Head of CTF Training, UKM LAOS",
+      "I am a seventh-semester Informatics Engineering student at Universitas Jember, focusing on game development and web engineering.",
+    "about.body":
+      "My work spans the full pipeline: designing gameplay systems in Godot with GDScript and C++ extensions, building multi-role web platforms with Laravel, and researching application security through a quantitative thesis on anti-cheat performance.",
+    "about.skills": "Skills",
+    "about.education": "Education",
+    "about.now": "present",
+    "about.degree": "B.Sc. Informatics Engineering, Faculty of Computer Science",
+    "about.mbkmTitle": "MBKM Internship",
+    "about.mbkmMeta": "Development of a construction project management web platform",
+
+    "skill.game": "Game Development",
+    "skill.web": "Web Engineering",
+    "skill.sec": "Security &amp; Research",
+    "skill.secItems": "AES-GCM&nbsp;&middot; Statistical Analysis&nbsp;&middot; Scientific Writing",
+    "skill.tools": "Tooling",
 
     "stats.a": "Projects",
-    "stats.b": "Awards",
-    "stats.c": "Experience",
+    "stats.b": "Domains",
+    "stats.c": "Semester",
 
-    "project.title": "Featured Projects",
+    "project.lead": "Three selected works that represent my interests in games, the web, and security.",
+    "project.p1kind": "Game",
     "project.p1desc":
-      "A game that trains motor skills, designed specifically for children with special needs. Won 2nd place at Gemastik 2025 in the UI/UX division and was a finalist at LIDM ITDP 2025.",
+      "A top-down puzzle game following Ahan and his robot companion, Solus, on a mission to shut down the supercomputer ruling the city. Built in Godot with hand-drawn art and an original soundtrack.",
+    "project.p1alt": "Solus game cover: Ahan holding the robot Solus beneath the title logo",
+    "project.p2kind": "Web Platform",
     "project.p2desc":
-      "A mobile-based village correspondence system with letter automation to streamline village paperwork.",
-    "project.p3desc": "A real-time Android and IoT application for monitoring and automatically watering plants.",
-    "project.p4desc": "An application that hides messages inside a chess game as a steganographic medium.",
-    "project.p5desc": "A website focused on self-development with RPG-style gamification.",
-    "project.p6desc": "A cross-platform game development project built with Godot.",
-    "project.p7desc":
-      "A collection of 2D / 3D educational games for web, desktop, and mobile — from quizzes and motor-skill games to narrative RPGs and Computer Vision games.",
+      "A construction project management platform developed during an MBKM internship. It features multi-role access, external OAuth single sign-on, payment-term tracking, and project scheduling.",
+    "project.internal": "Internship project",
+    "project.p3kind": "Research",
+    "project.p3title": "Godot Anti-Cheat",
+    "project.p3desc":
+      "A quantitative study comparing the performance and resilience of Godot anti-cheat modules between GDScript and GDExtension implementations, covering memory protection, file integrity, and AES-GCM encryption.",
+    "project.thesis": "Thesis",
+
+    "works.title": "Other Works",
+    "works.g2alt": "Game title screen: a startled scientist in a lab coat, surrounded by a mammoth, a blue fish, and a green frog",
+    "works.g2desc":
+      "A lab accident throws a scientist millions of years into the past and turns him into a small fish. To get back to the future, he has to evolve into other animals in this 2D pixel platformer.",
+    "works.g2credit":
+      "Team project for Gamevidia by Arkavidia 11.0. Programming: Skylumi, Ayuma, krgtw. 2D assets: Tamaeru, Riz.",
+    "works.link": "View on itch.io",
+
+    "tag.design": "Design",
+    "tag.stats": "Statistics",
+
+    "nav.awards": "Awards",
+
+    "project.p7name": "Educational Games",
+    "project.p7desc": "A collection of 2D / 3D educational games for web, desktop, and mobile — from quizzes and motor-skill games to narrative RPGs and Computer Vision games.",
+    "project.p7alt": "Educational games collage: SOLUS, Gelembung Ajaib, Tangkap Rasa, and UNWRITTEN",
 
     "awards.title": "Awards &amp; Recognition",
-    "awards.d1":
-      "2nd place with team Pecah Telor. As the support team, responsible for developing the website and the four games inside it.",
+    "awards.second": "2nd Place",
+    "awards.runnerUp": "1st Runner Up",
+    "awards.finalist": "Finalist",
+    "awards.d1": "2nd place with team Pecah Telor. As the support team, responsible for developing the website and the four games inside it.",
     "awards.d2": "2nd place with team Gedebog Pisang.",
     "awards.d3": "Finalist in the LIDM competition, ITDP division, with team Pecah Telor.",
     "awards.d4": "2nd place with team Bismillah in the Data Mining category.",
@@ -157,103 +239,136 @@ const I18N = {
     "exp.locUnej": "University of Jember, East Java, Indonesia",
     "exp.eastJava": "East Java",
     "exp.t2": "Research &mdash; Technology Infrastructure Lab",
+    "exp.t5": "Information Technology",
     "exp.d1": "System administrator for the website and journal at Delta Kreatif.",
-    "exp.d2":
-      "Operating Systems teaching assistant for more than 70 students, while also supporting faculty research.",
-    "exp.d3":
-      "Teaching cybersecurity — especially game hacking — to internal UKM members, and serving as Head of CTF Training.",
-    "exp.d4":
-      "Built the UKM LAOS website, taught Git to internal UKM members, and served as Head of the Website Development Competition.",
+    "exp.d2": "Operating Systems teaching assistant for more than 70 students, while also supporting faculty research.",
+    "exp.d3": "Teaching cybersecurity — especially game hacking — to internal UKM members, and serving as Head of CTF Training.",
+    "exp.d4": "Built the UKM LAOS website, taught Git to internal UKM members, and served as Head of the Website Development Competition.",
     "exp.d5": "Active Information Technology student at Universitas Jember.",
     "exp.d6": "Music extracurricular activity, serving as a music producer and pianist.",
     "exp.d7": "Completed secondary education with good academic results.",
 
     "contact.title": "Let’s Work Together",
-    "contact.text":
-      "Interested in collaborating, or just want to chat? I am always open to interesting projects and challenging opportunities.",
+    "contact.text": "Interested in collaborating, or just want to chat? I am always open to interesting projects and challenging opportunities.",
 
+    "g.metaTitle": "2D / 3D Educational Games — Syahrial Rafky",
+    "g.home": "Syahrial Rafky, back to portfolio",
+    "g.kicker": "GAME DEVELOPMENT",
+    "g.title": "2D / 3D Educational Games",
+    "g.lead": "A collection of educational games for web, desktop, and mobile. Curriculum material is translated into game mechanics — from quizzes and motor-skill games to narrative RPGs and camera-motion detection.",
+    "g.meta1": "24 screenshots",
+    "g.cta": "View Service",
+    "g.pdf": "Download Portfolio (PDF)",
+    "g.back": "&larr; Back to portfolio",
+    "g.solusT": "SOLUS",
+    "g.solusS": "Narrative 3D educational game — main menu, room exploration, and a mission map system.",
+    "g.gelembungT": "Gelembung Ajaib",
+    "g.gelembungS": "Children's hygiene-themed educational game — menu, level select, and gameplay.",
+    "g.tangkapRasaT": "Tangkap Rasa",
+    "g.tangkapRasaS": "Motor-skill and taste-recognition game — menu, instructions, and gameplay.",
+    "g.papanSeimbangT": "Papan Seimbang",
+    "g.papanSeimbangS": "Balance and hand-coordination game — menu, instructions, and gameplay.",
+    "g.kartuCocokT": "Kartu Cocok",
+    "g.kartuCocokS": "Memory and card-matching game — menu, instructions, and gameplay.",
+    "g.petaLevelT": "Level Map &amp; Progress",
+    "g.petaLevelS": "Interactive learning app: mission map, levels, and student competency reports.",
+    "g.unwrittenT": "UNWRITTEN",
+    "g.unwrittenS": "Low-poly 3D game: main menu and world exploration.",
+    "g.lainnyaT": "Other Games",
+    "g.lainnyaS": "Room exploration, educational card mini-games, and various game prototypes.",
+    "g.shot": "screenshot",
+    "g.preview": "Screenshot preview",
+    "g.close": "Close",
+    "g.prev": "Previous",
+    "g.next": "Next",
+
+    "footer.title": "Let’s build something.",
+    "footer.text": "Open to collaborations in game development, web engineering, and research.",
     "footer.rights": "All rights reserved.",
   },
 };
 
-const LANG_KEY = "***";
-
-function detectLang() {
-  try {
-    const stored = localStorage.getItem(LANG_KEY);
-    if (stored === "id" || stored === "en") return stored;
-  } catch (e) {}
-  return "id";
-}
+const LANG_KEY = "portfolio.lang";
 
 let currentLang = detectLang();
+
+function detectLang() {
+  let stored = null;
+  try {
+    stored = localStorage.getItem(LANG_KEY);
+  } catch (e) {
+    /* storage unavailable, ignore */
+  }
+  if (stored === "id" || stored === "en") return stored;
+  const nav = (navigator.language || "id").toLowerCase();
+  return nav.startsWith("id") ? "id" : "en";
+}
 
 function applyLang(lang) {
   currentLang = lang;
   const dict = I18N[lang];
   document.documentElement.lang = lang;
-  if (dict["meta.title"]) document.title = dict["meta.title"];
+  document.title = dict[document.documentElement.dataset.title || "meta.title"];
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const value = dict[el.getAttribute("data-i18n")];
+    const key = el.getAttribute("data-i18n");
+    const value = dict[key];
     if (value != null) el.innerHTML = value;
+  });
+
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+    const value = dict[el.getAttribute("data-i18n-label")];
+    if (value != null) el.setAttribute("aria-label", value);
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const value = dict[el.getAttribute("data-i18n-alt")];
+    if (value != null) el.setAttribute("alt", value);
   });
 
   document.querySelectorAll(".lang-opt").forEach((el) => {
     el.classList.toggle("is-active", el.dataset.lang === lang);
   });
 
-  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  document.dispatchEvent(new CustomEvent("langchange", { detail: dict }));
+
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch (e) {
+    /* storage unavailable — ignore */
+  }
 }
 
 const langToggle = document.getElementById("langToggle");
 if (langToggle) {
-  langToggle.addEventListener("click", () => applyLang(currentLang === "id" ? "en" : "id"));
+  langToggle.addEventListener("click", () => {
+    applyLang(currentLang === "id" ? "en" : "id");
+  });
 }
 
 applyLang(currentLang);
 
 /* ---------------------------------------------------------
-   2. Header, progress, nav highlight
+   2. Header, progress bar, navigation state
    --------------------------------------------------------- */
 
 const header = document.getElementById("header");
 const progress = document.getElementById("progress");
-let sceneApi = null;
 
 function onScroll() {
   const y = window.scrollY || document.documentElement.scrollTop;
   if (header) header.classList.toggle("is-scrolled", y > 24);
+
   if (progress) {
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = ((h > 0 ? Math.min(y / h, 1) : 0) * 100).toFixed(2) + "%";
+    const ratio = h > 0 ? Math.min(y / h, 1) : 0;
+    progress.style.width = (ratio * 100).toFixed(2) + "%";
   }
-  if (bgCanvas) bgCanvas.style.opacity = Math.max(0.32, 0.9 - y / 1600).toFixed(3);
-  if (sceneApi) sceneApi.setScroll(y);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 
-const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const navSections = navLinks
-  .map((l) => document.querySelector(l.getAttribute("href")))
-  .filter(Boolean);
-
-if (navSections.length) {
-  const navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = "#" + entry.target.id;
-        navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-  );
-  navSections.forEach((s) => navObserver.observe(s));
-}
-
 /* ---------------------------------------------------------
-   3. Reveal + counters
+   3. Scroll reveal + counters
    --------------------------------------------------------- */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -266,13 +381,20 @@ if (!reduceMotion) {
         const el = entry.target;
         const siblings = Array.from(el.parentElement?.children || []);
         const idx = siblings.indexOf(el);
-        if (idx > -1) el.style.transitionDelay = Math.min(idx, 6) * 70 + "ms";
+        const delay = Math.min(Math.max(idx, 0), 6) * 70;
+        el.style.transitionDelay = delay + "ms";
         el.classList.add("is-in");
+        // hand the element back to its own hover transitions once revealed
+        setTimeout(() => {
+          el.classList.remove("reveal", "is-in");
+          el.style.transitionDelay = "";
+        }, delay + 800);
         obs.unobserve(el);
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
   );
+
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
@@ -280,11 +402,12 @@ if (!reduceMotion) {
 
 function animateCount(el) {
   const target = Number(el.dataset.count || 0);
-  const start = performance.now();
   const duration = 1100;
+  const start = performance.now();
   function step(now) {
     const p = Math.min((now - start) / duration, 1);
-    el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = String(Math.round(target * eased));
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -294,156 +417,81 @@ if (!reduceMotion) {
   const countObserver = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) { animateCount(entry.target); obs.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          obs.unobserve(entry.target);
+        }
       });
     },
     { threshold: 0.5 }
   );
   document.querySelectorAll(".count").forEach((el) => countObserver.observe(el));
 } else {
-  document.querySelectorAll(".count").forEach((el) => { el.textContent = el.dataset.count || "0"; });
+  document.querySelectorAll(".count").forEach((el) => {
+    el.textContent = el.dataset.count || "0";
+  });
 }
 
 /* ---------------------------------------------------------
-   4. Footer year
+   4. Active nav link
+   --------------------------------------------------------- */
+
+const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+const sections = document.querySelectorAll("main > section[id]");
+
+if (sections.length) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+  );
+  sections.forEach((s) => navObserver.observe(s));
+}
+
+/* ---------------------------------------------------------
+   5. Footer year
    --------------------------------------------------------- */
 
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
 /* ---------------------------------------------------------
-   5. Three.js ambient scene
+   6. Hero cat: pupils follow the pointer
    --------------------------------------------------------- */
 
-const bgCanvas = document.getElementById("bg");
+const cat = document.getElementById("cat");
+const pupils = document.getElementById("pupils");
 
-function initScene() {
-  if (!bgCanvas || reduceMotion) return;
+if (cat && pupils && !reduceMotion) {
+  let queued = false;
+  let px = 0;
+  let py = 0;
 
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  } catch (e) {
-    bgCanvas.style.display = "none";
-    return;
-  }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0, 7.6);
-
-  const root = new THREE.Group();
-  scene.add(root);
-
-  const lineMaterial = (opacity) =>
-    new THREE.MeshBasicMaterial({ color: 0xa8bdd6, wireframe: true, transparent: true, opacity });
-
-  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(3.5, 0), lineMaterial(0.1));
-  root.add(shell);
-  const lattice = new THREE.Mesh(new THREE.IcosahedronGeometry(2.35, 1), lineMaterial(0.24));
-  root.add(lattice);
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 0), lineMaterial(0.4));
-  root.add(core);
-
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xc6d6e8, transparent: true, opacity: 0.16 });
-  const ringA = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.004, 8, 200), ringMat);
-  ringA.rotation.x = Math.PI / 2.35;
-  root.add(ringA);
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(3.7, 0.004, 8, 200), ringMat.clone());
-  ringB.rotation.x = Math.PI / 1.7;
-  ringB.rotation.y = Math.PI / 3;
-  root.add(ringB);
-
-  const COUNT = 640;
-  const positions = new Float32Array(COUNT * 3);
-  for (let i = 0; i < COUNT; i++) {
-    const r = 3.2 + Math.random() * 3.4;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const particles = new THREE.Points(
-    pGeo,
-    new THREE.PointsMaterial({ color: 0xd4e2f2, size: 0.022, transparent: true, opacity: 0.7, depthWrite: false })
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      px = e.clientX;
+      py = e.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = cat.getBoundingClientRect();
+        if (r.bottom < 0) return;
+        const dx = px - (r.left + r.width / 2);
+        const dy = py - (r.top + r.height * 0.35);
+        const reach = Math.min(Math.hypot(dx, dy) / 160, 1);
+        const angle = Math.atan2(dy, dx);
+        pupils.style.transform = `translate(${(Math.cos(angle) * 8 * reach).toFixed(1)}px, ${(Math.sin(angle) * 10 * reach).toFixed(1)}px)`;
+      });
+    },
+    { passive: true }
   );
-  root.add(particles);
-
-  function layout() {
-    const wide = window.innerWidth > 900;
-    root.position.x = wide ? 2.5 : 0;
-    root.position.y = wide ? 0.2 : 1.2;
-    root.scale.setScalar(wide ? 1 : 0.78);
-  }
-  layout();
-
-  const pointer = { x: 0, y: 0 };
-  const smooth = { x: 0, y: 0 };
-  window.addEventListener("pointermove", (e) => {
-    pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
-    pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
-
-  let scrollY = 0;
-  const clock = new THREE.Clock();
-  let running = true;
-
-  window.addEventListener("resize", () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    layout();
-  });
-
-  function frame() {
-    if (!running) return;
-    const t = clock.getElapsedTime();
-
-    smooth.x += (pointer.x - smooth.x) * 0.045;
-    smooth.y += (pointer.y - smooth.y) * 0.045;
-
-    root.rotation.y += 0.0012;
-    root.rotation.x = Math.sin(t * 0.22) * 0.12 + smooth.y * 0.22;
-    root.rotation.z = smooth.x * 0.09;
-
-    lattice.rotation.y -= 0.0022;
-    core.rotation.x += 0.0034;
-    core.rotation.y += 0.0042;
-    shell.rotation.y += 0.0007;
-    shell.rotation.z -= 0.0004;
-    ringA.rotation.z += 0.0016;
-    ringB.rotation.z -= 0.0011;
-    particles.rotation.y = t * 0.02;
-
-    camera.position.x = smooth.x * 0.35;
-    camera.position.y = -scrollY * 0.0011 + smooth.y * 0.2;
-    camera.position.z = 7.6;
-    camera.lookAt(root.position.x * 0.35, root.position.y * 0.35, 0);
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(frame);
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      running = false;
-    } else if (!running) {
-      running = true;
-      clock.getDelta();
-      requestAnimationFrame(frame);
-    }
-  });
-
-  sceneApi = { setScroll: (y) => { scrollY = y; } };
-  requestAnimationFrame(frame);
 }
 
-initScene();
 onScroll();

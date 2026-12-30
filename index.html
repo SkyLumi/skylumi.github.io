@@ -3,60 +3,116 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Syahrial Rafky — CTF Player, Web Developer, Game Developer. Portofolio proyek, penghargaan, dan pengalaman." />
-<meta name="author" content="Syahrial Rafky" />
-<title>Syahrial Rafky</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0d12'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%239fb4cc' stroke-width='1.6'/%3E%3C/svg%3E" />
+<meta name="description" content="Portfolio of Syahrial Rafky — Informatics Engineering student focusing on game and software development." />
+<title>Portfolio</title>
+<link rel="icon" type="image/png" href="assets/img/arerumi-favicon.png" />
+<meta name="theme-color" content="#FFF8E7" />
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body data-page="home">
+<body>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <canvas id="bg" class="bg-canvas" aria-hidden="true"></canvas>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-cloud" viewBox="0 0 156 88"><path d="M34 80C6 80 4 46 32 43 31 15 70 8 82 30c15-15 44-7 42 17 28-1 28 33 2 33Z" fill="#fff" stroke="#2A2140" stroke-width="4" stroke-linejoin="round"/><path d="M48 46q2-12 14-14" fill="none" stroke="#7CD0FF" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="m24 6 5 11.1 12.1 1.3-9 8.2 2.5 12-10.6-6-10.6 6 2.5-12-9-8.2L19 17.1Z" fill="currentColor" stroke="#2A2140" stroke-width="3.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 40 40"><path d="M20 3c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17C14 18 18 14 20 3Z" fill="currentColor" stroke="#2A2140" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 64 64"><g stroke="#2A2140" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14H7q0 17 14 19m25-19h11q0 17-14 19" fill="none"/><path d="M17 7h30v18q0 17-15 17T17 25Z" fill="#fff"/><path d="M32 42v8M20 57q0-8 12-8t12 8Z" fill="#FF9F45"/><path d="m32 14 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.2 6.1-.8Z" fill="#FF8FB8" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-medal" viewBox="0 0 64 64"><g stroke="#2A2140" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h14l8 22H24Z" fill="#7CD0FF"/><path d="M50 5H36l-8 22h12Z" fill="#FF8FB8"/><circle cx="32" cy="42" r="17" fill="#FFD23F"/><path d="m32 32 3 6.2 6.8.9-5 4.7 1.3 6.7-6.1-3.3-6.1 3.3 1.3-6.7-5-4.7 6.8-.9Z" fill="#fff" stroke-width="2.4"/></g></symbol>
+  </svg>
 
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="Syahrial Rafky, kembali ke atas" data-i18n-label="a11y.home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M12 2 22 12 12 22 2 12Z" />
-            <path d="M12 7 17 12 12 17 7 12Z" opacity="0.55" />
-          </svg>
+          <img src="assets/img/arerumi-logo.webp" width="165" height="120" alt="" />
         </span>
-        <span class="brand-text">SkyLumi</span>
+        <span class="brand-text">Syahrial Rafky</span>
       </a>
 
-      <nav class="nav" aria-label="Primary">
+      <nav class="nav" aria-label="Navigasi utama" data-i18n-label="a11y.nav">
         <a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a>
         <a href="#project" class="nav-link" data-i18n="nav.project">Proyek</a>
       </nav>
 
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="ID / EN, ganti bahasa ke Inggris" data-i18n-label="a11y.lang">
         <span class="lang-opt" data-lang="id">ID</span>
         <span class="lang-sep" aria-hidden="true">/</span>
         <span class="lang-opt" data-lang="en">EN</span>
       </button>
     </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress" id="progress"><svg class="progress-star"><use href="#i-star" /></svg></div>
+    </div>
   </header>
 
   <main id="top">
 
-    <section class="hero" id="home">
+    <section class="hero" id="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <svg class="cloud cloud-a"><use href="#i-cloud" /></svg>
+        <svg class="cloud cloud-b"><use href="#i-cloud" /></svg>
+        <svg class="twinkle tw-b"><use href="#i-spark" /></svg>
+        <svg class="twinkle tw-c"><use href="#i-spark" /></svg>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 120C180 20 360 40 560 110s420 60 560-10 240-60 340-20v160H-10Z" fill="#7CD0FF" stroke="#2A2140" stroke-width="4" vector-effect="non-scaling-stroke" />
+        <path d="M-10 170c220-70 420-50 640-10s470-90 830-30v110H-10Z" fill="#7FE0B5" stroke="#2A2140" stroke-width="4" vector-effect="non-scaling-stroke" />
+      </svg>
       <div class="container hero-inner">
+        <div class="hero-copy">
         <p class="eyebrow reveal" data-i18n="hero.kicker">PORTOFOLIO</p>
-        <h1 class="hero-name reveal">Syahrial Rafky</h1>
-        <p class="hero-role reveal">CTF Player &middot; Web Developer &middot; Game Developer</p>
-        <p class="hero-tag reveal" data-i18n="hero.desc">
-          Passionate Pentester, Website Developer dan Game Developer dengan pengalaman dalam berbagai teknologi. Menciptakan pengalaman digital yang aman, user experience, dan performance yang optimal.
+        <h1 class="hero-name reveal"><span class="name-a">Syahrial</span> <span class="name-b">Rafky</span></h1>
+        <p class="hero-role reveal" data-i18n="hero.role">Mahasiswa Teknologi Informasi&nbsp;&middot; Pengembang Game &amp; Perangkat Lunak</p>
+        <p class="hero-tag reveal" data-i18n="hero.tagline">
+          Membangun sistem interaktif, dari game Godot hingga platform web Laravel, dengan fokus pada performa dan keamanan.
         </p>
         <div class="hero-actions reveal">
-          <a href="#project" class="btn btn-primary" data-i18n="hero.cta">Lihat Karya Saya</a>
-          <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Hubungi</a>
+          <a href="#project" class="btn btn-primary" data-i18n="hero.ctaProject">Lihat Proyek</a>
+          <a href="#about" class="btn btn-ghost" data-i18n="hero.ctaAbout">Kenali Saya</a>
+        </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 560 560">
+            <circle class="sun-rays" cx="280" cy="280" r="258" fill="none" stroke="#FF9F45" stroke-width="20" stroke-linecap="round" stroke-dasharray="14 53.54" />
+            <circle cx="280" cy="280" r="222" fill="#FFD23F" stroke="#2A2140" stroke-width="5" />
+            <path d="M112 224q28-82 104-108" fill="none" stroke="#FFF3BF" stroke-width="14" stroke-linecap="round" />
+          </svg>
+          <!-- AreRumi logo, redrawn in the site's outlined style (same 700x509 coordinates as the logo) -->
+          <svg class="cat" id="cat" viewBox="-6 -6 712 521" stroke="#2A2140" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="g-head" gradientUnits="userSpaceOnUse" x1="10" y1="70" x2="330" y2="300"><stop offset="0" stop-color="#FF9FA6" /><stop offset="1" stop-color="#FFC9D2" /></linearGradient>
+              <linearGradient id="g-body" gradientUnits="userSpaceOnUse" x1="90" y1="210" x2="600" y2="470"><stop offset="0" stop-color="#FFB3BC" /><stop offset="0.42" stop-color="#F3DDEB" /><stop offset="1" stop-color="#8CE8E4" /></linearGradient>
+            </defs>
+            <g class="cat-head">
+              <path d="M42 325C0 290-6 225 3 190C8 172 9 168 8 155C5 120 5 85 14 70C28 48 58 50 74 72C80 80 82 83 88 81C110 72 130 69 155 67C163 66 164 62 168 52C185 10 215-4 240 3C266 12 278 45 289 73C330 90 352 120 356 170L330 330L120 370Z" fill="url(#g-head)" />
+              <path d="M29 112C27 92 32 78 42 77C51 77 56 84 61 92Zm163-51C200 38 212 26 226 28C240 31 249 48 256 66Z" fill="#FF7F9C" stroke="none" />
+              <ellipse cx="56" cy="209" rx="15" ry="10" transform="rotate(-16 56 209)" fill="#FF7F9C" stroke="none" />
+              <ellipse cx="221" cy="172" rx="15" ry="10" transform="rotate(-16 221 172)" fill="#FF7F9C" stroke="none" />
+              <g class="cat-eyes">
+                <ellipse cx="83" cy="169" rx="20" ry="26" transform="rotate(12 83 169)" fill="#fff" stroke-width="6" />
+                <ellipse cx="188" cy="138" rx="20" ry="26" transform="rotate(5 188 138)" fill="#fff" stroke-width="6" />
+                <g id="pupils" stroke="none">
+                  <circle cx="85" cy="170" r="12" fill="#2A2140" /><circle cx="89" cy="165" r="4.5" fill="#fff" />
+                  <circle cx="190" cy="139" r="12" fill="#2A2140" /><circle cx="194" cy="134" r="4.5" fill="#fff" />
+                </g>
+              </g>
+              <path d="M127 190q10 13 18-5q14 10 18-6" fill="none" stroke-width="6" />
+              <path d="M34 232h38m-32 24 36-8m-22 28 28-20" fill="none" stroke="#fff" stroke-width="7" />
+            </g>
+            <path d="M26 384C26 350 50 322 80 313C100 308 125 309 126 303C133 285 134 262 160 240C182 222 205 217 232 215C240 195 245 165 280 140C310 120 345 117 380 118C430 120 465 135 482 165C492 183 494 197 500 210C540 214 565 212 595 230C625 247 640 272 640 296L646 328C680 330 700 362 700 388C690 460 520 509 340 509C160 509 26 460 26 384Z" fill="url(#g-body)" />
+            <path d="M278 176q32-28 84-29M62 376q8-24 34-32" fill="none" stroke="#fff" stroke-width="12" />
+            <path d="M640 296C602 298 575 305 555 345C535 385 520 397 500 396C486 394 478 390 474 402C471 417 487 429 514 427C518 438 526 444 536 438C575 412 570 385 585 360C598 338 620 329 646 328C664 324 660 296 640 296Z" fill="#FFFDF6" />
+            <g class="cat-paw" fill="#FFFDF6" stroke-width="6">
+              <path d="M462 278C486 278 504 304 504 326C504 348 486 360 462 360C438 360 420 348 420 326C420 304 438 278 462 278Z" />
+              <ellipse cx="458" cy="249" rx="24" ry="23" /><ellipse cx="412" cy="274" rx="19" ry="17" /><ellipse cx="508" cy="273" rx="18" ry="16" />
+            </g>
+          </svg>
+          <svg class="float float-a" viewBox="0 0 96 80" stroke="#2A2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="88" height="66" rx="16" fill="#7FE0B5" /><path d="M34 24 20 37l14 13m28-26 14 13-14 13M53 20 43 54" fill="none" stroke-width="5" /></svg>
+          <svg class="float float-b" viewBox="0 0 84 84" stroke="#2A2140" stroke-width="4" stroke-linejoin="round"><path d="M10 26h18c-6-20 24-20 18 0h18v18c20-6 20 24 0 18v16H46c6-18-24-18-18 0H10Z" fill="#FF8FB8" /></svg>
         </div>
       </div>
       <div class="scroll-hint reveal" aria-hidden="true">
-        <span class="scroll-line"></span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7" /></svg>
         <span data-i18n="hero.scroll">Gulir untuk menjelajah</span>
       </div>
     </section>
@@ -64,81 +120,80 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index" aria-hidden="true">01</span>
-          <h2 class="section-title" data-i18n="about.title">Tentang Saya</h2>
+          <span class="section-index" aria-hidden="true"><svg><use href="#i-star" /></svg><b>01</b></span>
+          <h2 class="section-title" data-i18n="nav.about">Tentang</h2>
         </div>
 
         <div class="about-grid">
           <div class="about-main">
             <p class="lead reveal" data-i18n="about.lead">
-              Saya adalah Mahasiswa Teknologi Informasi Universitas Jember yang bersemangat untuk belajar dan mengembangkan keterampilan di bidang teknologi.
+              Saya mahasiswa semester tujuh Teknologi Informasi Universitas Jember, fokus pada pengembangan game dan rekayasa web.
             </p>
             <p class="body reveal" data-i18n="about.body">
-              Saya memiliki minat pada pengembangan web, game, dan Cybersecurity.
+              Pekerjaan saya mencakup keseluruhan alur: merancang sistem permainan di Godot dengan GDScript dan ekstensi C++, membangun platform web multi-peran dengan Laravel, serta meneliti keamanan aplikasi melalui skripsi kuantitatif tentang performa anti-cheat.
             </p>
 
-            <h3 class="sub-title reveal" data-i18n="about.specTitle">Spesialisasi</h3>
-            <ul class="spec-list reveal">
-              <li>
-                <span class="spec-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.2 2.9 8 7 9 4.1-1 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                </span>
-                <span data-i18n="about.spec1">Pentester dengan IDA, Ghidra, GDB, Burp Suite, dan Wireshark.</span>
+            <h3 class="sub-title reveal" data-i18n="about.skills">Keahlian</h3>
+            <ul class="skill-list reveal">
+              <li class="skill-group skill-game">
+                <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14h18c8 0 10 6 11 14 1 9-7 11-11 5l-2-3H17l-2 3c-4 6-12 4-11-5 1-8 3-14 11-14Z" fill="#fff"/><path d="M16 18v8m-4-4h8"/><circle cx="32" cy="22" r="2.5" fill="#2A2140"/></svg>
+                <span class="skill-label" data-i18n="skill.game">Pengembangan Game</span>
+                <span class="skill-items">Godot&nbsp;&middot; GDScript&nbsp;&middot; GDExtension&nbsp;&middot; C++</span>
               </li>
-              <li>
-                <span class="spec-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
-                </span>
-                <span data-i18n="about.spec2">Frontend Development dengan HTML, CSS, JavaScript, dan Tailwind Framework.</span>
+              <li class="skill-group skill-web">
+                <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="6" fill="#fff"/><path d="M5 18h38M12 13h.1M18 13h.1M20 24l-5 5 5 5m8-10 5 5-5 5"/></svg>
+                <span class="skill-label" data-i18n="skill.web">Rekayasa Web</span>
+                <span class="skill-items">Laravel&nbsp;&middot; PHP&nbsp;&middot; Blade&nbsp;&middot; JavaScript&nbsp;&middot; MySQL&nbsp;&middot; PostgreSQL</span>
               </li>
-              <li>
-                <span class="spec-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
-                </span>
-                <span data-i18n="about.spec3">Backend Development dengan Laravel, Node.js, ASP.NET, dan Python, serta website development dengan Flutter.</span>
+              <li class="skill-group skill-sec">
+                <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11c1 16-4 26-16 32C12 37 7 27 8 11Z" fill="#fff"/><path d="m17 24 5 5 9-10"/></svg>
+                <span class="skill-label" data-i18n="skill.sec">Keamanan &amp; Riset</span>
+                <span class="skill-items" data-i18n="skill.secItems">AES-GCM&nbsp;&middot; Analisis Statistik&nbsp;&middot; Penulisan Ilmiah</span>
               </li>
-            </ul>
-
-            <h3 class="sub-title reveal" data-i18n="about.stack">Teknologi</h3>
-            <ul class="skill-grid reveal">
-              <li class="skill"><span class="skill-icon"><img src="src/flutter.svg" alt="Flutter" loading="lazy" /></span><span>Flutter</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/laravel.svg" alt="Laravel" loading="lazy" /></span><span>Laravel</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/python.svg" alt="Python" loading="lazy" /></span><span>Python</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/c.svg" alt="C" loading="lazy" /></span><span>C</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/csharp.svg" alt="C#" loading="lazy" /></span><span>C#</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/portswiger.png" alt="Burp Suite" loading="lazy" /></span><span>Burp Suite</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/IDA.png" alt="IDA" loading="lazy" /></span><span>IDA</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/linux-tux.svg" alt="Linux" loading="lazy" /></span><span>Linux</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/Ghidra_logo.svg" alt="Ghidra" loading="lazy" /></span><span>Ghidra</span></li>
-              <li class="skill"><span class="skill-icon"><img src="src/godot-logo.svg" alt="Godot" loading="lazy" /></span><span>Godot</span></li>
+              <li class="skill-group skill-tools">
+                <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 6c-7 0-11 6-9 12L7 33c-5 6 3 13 8 8l15-15c7 2 13-3 12-10l-7 5-6-2-1-6Z" fill="#fff"/></svg>
+                <span class="skill-label" data-i18n="skill.tools">Perkakas</span>
+                <span class="skill-items">Git&nbsp;&middot; Linux&nbsp;&middot; OAuth SSO&nbsp;&middot; Aseprite&nbsp;&middot; Clip Studio Paint</span>
+              </li>
             </ul>
           </div>
 
           <aside class="about-side">
+            <div class="panel reveal">
+              <svg class="peek" viewBox="0 0 160 84" stroke="#2A2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 96 26 18q0-11 9-5l24 19h42l24-19q9-6 9 5l-6 78Z" fill="#FFFDF6" /><path d="M29 42 26 18q0-11 9-5l24 19q-6 16-30 10Z" fill="#8E7CC3" />
+                <path class="peek-eyes" d="M54 58q7-9 14 0m24 0q7-9 14 0" fill="none" /><path d="M76 66h8l-4 4Z" fill="#FF8FB8" stroke-width="3" />
+                <ellipse cx="46" cy="69" rx="7" ry="4" fill="#FF8FB8" stroke="none" /><ellipse cx="114" cy="69" rx="7" ry="4" fill="#FF8FB8" stroke="none" />
+              </svg>
+              <h3 class="sub-title" data-i18n="about.education">Pendidikan</h3>
+              <ol class="timeline">
+                <li class="timeline-item">
+                  <span class="timeline-period">2023 &mdash; <span data-i18n="about.now">sekarang</span></span>
+                  <span class="timeline-title">Universitas Jember</span>
+                  <span class="timeline-meta" data-i18n="about.degree">S1 Teknologi Informasi, Fakultas Ilmu Komputer</span>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-period">2026</span>
+                  <span class="timeline-title" data-i18n="about.mbkmTitle">Magang MBKM</span>
+                  <span class="timeline-meta" data-i18n="about.mbkmMeta">Pengembangan platform web manajemen proyek konstruksi</span>
+                </li>
+              </ol>
+            </div>
+
             <dl class="stats reveal">
               <div class="stat">
                 <dt data-i18n="stats.a">Proyek</dt>
-                <dd><span class="count" data-count="6">0</span></dd>
+                <dd><span class="count" data-count="3">3</span></dd>
               </div>
               <div class="stat">
-                <dt data-i18n="stats.b">Penghargaan</dt>
-                <dd><span class="count" data-count="11">0</span></dd>
+                <dt data-i18n="stats.b">Bidang</dt>
+                <dd><span class="count" data-count="3">3</span></dd>
               </div>
               <div class="stat">
-                <dt data-i18n="stats.c">Pengalaman</dt>
-                <dd><span class="count" data-count="7">0</span></dd>
+                <dt data-i18n="stats.c">Semester</dt>
+                <dd><span class="count" data-count="7">7</span></dd>
               </div>
             </dl>
-
-            <div class="panel reveal">
-              <h3 class="sub-title" data-i18n="about.nowTitle">Saat Ini</h3>
-              <ul class="mini-list">
-                <li data-i18n="about.now1">Mahasiswa Teknologi Informasi, Universitas Jember</li>
-                <li data-i18n="about.now2">System administrator, Delta Kreatif</li>
-                <li data-i18n="about.now3">Asisten praktikum Sistem Operasi</li>
-                <li data-i18n="about.now4">Ketua Pelaksana Pembinaan CTF, UKM LAOS</li>
-              </ul>
-            </div>
           </aside>
         </div>
       </div>
@@ -147,278 +202,360 @@
     <section class="section" id="project">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index" aria-hidden="true">02</span>
-          <h2 class="section-title" data-i18n="project.title">Proyek Pilihan</h2>
+          <span class="section-index" aria-hidden="true"><svg><use href="#i-star" /></svg><b>02</b></span>
+          <h2 class="section-title" data-i18n="nav.project">Proyek</h2>
         </div>
+        <p class="section-lead reveal" data-i18n="project.lead">Tiga karya pilihan yang mewakili minat saya pada permainan, web, dan keamanan.</p>
 
         <div class="project-grid">
 
-          <a class="proj reveal" href="https://github.com/SkyLumi/CloudsUp" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/cloudsup.svg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">CloudsUp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p1desc">Permainan untuk melatih gerakan motorik anak yang dikhususkan pada anak berkebutuhan khusus. Meraih juara 2 Gemastik 2025 divisi UI/UX dan Finalis LIDM ITDP 2025.</span>
-              <span class="tags"><span>Phaser</span><span>Flask</span><span>React</span><span>Tailwind</span><span>MySQL</span><span>Docker</span></span>
-            </span>
-          </a>
+          <article class="card card-pink reveal">
+            <div class="card-art art-solus">
+              <img class="art-cover" src="assets/img/solus-cover.webp" width="1000" height="793" loading="lazy" decoding="async" alt="Sampul game Solus: Ahan memeluk robot Solus di bawah logo judul" data-i18n-alt="project.p1alt" />
+              <span class="walker walker-ahan" aria-hidden="true"></span>
+              <span class="walker walker-robot" aria-hidden="true"></span>
+              <img class="art-sticker" src="assets/img/sticker-gamepad.png" width="320" height="236" loading="lazy" decoding="async" alt="" />
+            </div>
+            <div class="card-body">
+            <div class="card-top">
+              <span class="card-no" aria-hidden="true">01</span>
+              <span class="card-kind" data-i18n="project.p1kind">Permainan</span>
+            </div>
+            <h3 class="card-title">Solus</h3>
+            <p class="card-desc" data-i18n="project.p1desc">
+              Permainan puzzle top-down yang mengikuti Ahan dan robot pendampingnya, Solus, dalam misi mematikan superkomputer yang menguasai kota. Dibuat dengan Godot, dengan karya seni gambar tangan dan musik orisinal.
+            </p>
+            <ul class="tags">
+              <li>Godot</li><li>GDScript</li><li data-i18n="tag.design">Desain</li>
+            </ul>
+            <a class="card-link" href="https://arerumi.itch.io/solus" target="_blank" rel="noopener">
+              <span>arerumi.itch.io/solus</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+            </div>
+          </article>
 
-          <a class="proj reveal" href="https://github.com/SkyLumi/sedesa" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/sedesa.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">Sedesa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p2desc">Sistem persuratan desa dan otomatisasi surat berbasis mobile untuk mempermudah pengelolaan persuratan desa.</span>
-              <span class="tags"><span>Flutter</span><span>Flask</span><span>Python</span><span>MySQL</span><span>Docker</span></span>
+          <article class="card card-sky reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" stroke="#2A2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-10 166h380v40H-10Z" fill="#7FE0B5" />
+                <g fill="#fff"><path d="M28 60c-20 0-18-24 0-24 2-18 26-18 30-4 18-4 22 28 2 28Z" stroke-width="3" /></g>
+                <rect x="70" y="76" width="104" height="90" rx="6" fill="#FF9F45" /><path d="M70 106h104M70 136h104M104 76v30m34 0v30m-34 0v30m44-90v30m-58 0v30" stroke-width="3" />
+                <path d="M106 166v-30q16-16 32 0v30Z" fill="#fff" />
+                <path d="M252 166V34h20v132M252 62l20 22m0-22-20 22m0 6 20 22m0-22-20 22m0 6 20 22m0-22-20 22" fill="#FFD23F" stroke-width="3" />
+                <path d="M118 34h206v18H118Z" fill="#FFD23F" /><path d="m138 52 16-18 16 18 16-18 16 18 16-18 16 18" fill="none" stroke-width="3" /><path d="M262 12 140 34m122-22 56 22" stroke-width="3" /><rect x="296" y="52" width="26" height="22" rx="4" fill="#FF8FB8" />
+                <g class="art-swing"><path d="M136 52v12" stroke-width="3" /><rect x="112" y="62" width="48" height="14" rx="4" fill="#FF8FB8" /></g>
+                <path d="m296 166 12-36h8l12 36Z" fill="#FF8FB8" /><path d="M302 150h20M290 166h44" />
+                <path d="M196 148q0-26 24-26t24 26Z" fill="#FFD23F" /><path d="M188 148h64M220 122v14" />
+              </svg>
+            </div>
+            <div class="card-body">
+            <div class="card-top">
+              <span class="card-no" aria-hidden="true">02</span>
+              <span class="card-kind" data-i18n="project.p2kind">Platform Web</span>
+            </div>
+            <h3 class="card-title">Bentuyuns DB</h3>
+            <p class="card-desc" data-i18n="project.p2desc">
+              Platform manajemen proyek konstruksi yang dikembangkan selama magang MBKM. Memuat akses multi-peran, single sign-on OAuth eksternal, pelacakan termin pembayaran, dan penjadwalan proyek.
+            </p>
+            <ul class="tags">
+              <li>Laravel</li><li>PHP</li><li>MySQL</li><li>OAuth</li>
+            </ul>
+            <span class="card-link is-static">
+              <span data-i18n="project.internal">Proyek magang</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </span>
-          </a>
+            </div>
+          </article>
 
-          <a class="proj reveal" href="https://github.com/SkyLumi/SipKopi" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/sipkopi.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">SipKopi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p3desc">Aplikasi monitoring dan penyiraman otomatis tanaman secara realtime berbasis Android dan IoT.</span>
-              <span class="tags"><span>Flutter</span><span>Supabase</span><span>Arduino</span><span>C</span><span>Docker</span></span>
+          <article class="card card-mint reveal">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" stroke="#2A2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M44 166h272" stroke-width="5" />
+                <rect x="50" y="118" width="24" height="48" rx="5" fill="#7CD0FF" /><rect x="82" y="92" width="24" height="74" rx="5" fill="#FFD23F" />
+                <g class="art-move"><path d="M184 18 244 38c4 66-14 108-60 132-46-24-64-66-60-132Z" fill="#fff" /><path d="M184 32v122c-34-20-48-54-47-106Z" fill="#FF8FB8" stroke="none" />
+                <path d="M184 18 244 38c4 66-14 108-60 132-46-24-64-66-60-132Z" fill="none" />
+                <circle cx="163" cy="78" r="7" fill="#2A2140" stroke="none" /><circle cx="205" cy="78" r="7" fill="#2A2140" stroke="none" /><path d="M170 98q14 16 28 0" fill="none" /></g>
+                <g transform="rotate(10 290 116)"><path d="M266 104l-12-8m12 24h-14m14 12-10 10m58-38 12-8m-12 24h14m-14 12 10 10M280 86l-6-12m26 12 6-12" /><ellipse cx="290" cy="116" rx="26" ry="30" fill="#FF9F45" /><path d="m278 104 8 8m0-8-8 8m16-8 8 8m0-8-8 8M280 130q10-8 20 0" fill="none" /></g>
+                <path d="M34 60h22v18H34Z" fill="#fff" /><path d="M38 60v-7q7-9 14 0v7" fill="none" />
+              </svg>
+            </div>
+            <div class="card-body">
+            <div class="card-top">
+              <span class="card-no" aria-hidden="true">03</span>
+              <span class="card-kind" data-i18n="project.p3kind">Riset</span>
+            </div>
+            <h3 class="card-title" data-i18n="project.p3title">Anti-Cheat Godot</h3>
+            <p class="card-desc" data-i18n="project.p3desc">
+              Studi kuantitatif yang membandingkan performa dan ketahanan modul anti-cheat Godot antara implementasi GDScript dan GDExtension, mencakup proteksi memori, integritas berkas, dan enkripsi AES-GCM.
+            </p>
+            <ul class="tags">
+              <li>GDExtension</li><li>C++</li><li>AES-GCM</li><li data-i18n="tag.stats">Statistik</li>
+            </ul>
+            <span class="card-link is-static">
+              <span data-i18n="project.thesis">Skripsi</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </span>
-          </a>
-
-          <a class="proj reveal" href="https://github.com/SkyLumi/kriptochaes" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/stegchess.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">StegChess</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p4desc">Aplikasi menyembunyikan pesan menggunakan catur sebagai media steganografi.</span>
-              <span class="tags"><span>Python</span><span>Flask</span><span>JavaScript</span><span>Stockfish</span><span>Chess</span></span>
-            </span>
-          </a>
-
-          <a class="proj reveal" href="https://github.com/SkyLumi/Ascend" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/ascend.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">Ascend</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p5desc">Aplikasi website yang berfokus pada pengembangan diri serta gamifikasi RPG.</span>
-              <span class="tags"><span>Laravel</span><span>MySQL</span><span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span></span>
-            </span>
-          </a>
-
-          <a class="proj reveal" href="https://arerumi.itch.io/solus" target="_blank" rel="noopener">
-            <span class="proj-media" style="background-image:url('src/solus.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">Solus</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p6desc">Aplikasi game development berbasis cross platform menggunakan Godot.</span>
-              <span class="tags"><span>Godot</span><span>GDScript</span><span>Game Design</span><span>2D Game</span></span>
-            </span>
-          </a>
-
-          <a class="proj reveal" href="games.html">
-            <span class="proj-media" style="background-image:url('src/edu-games.jpg')"></span>
-            <span class="proj-body">
-              <span class="proj-head"><span class="proj-name">Game Edukasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              <span class="proj-desc" data-i18n="project.p7desc">Kumpulan game edukasi 2D / 3D untuk web, desktop, dan mobile — dari kuis dan permainan motorik sampai RPG naratif dan game dengan Computer Vision.</span>
-              <span class="tags"><span>Godot</span><span>Unity</span><span>Phaser</span><span>Game Design</span><span>Computer Vision</span></span>
-            </span>
-          </a>
+            </div>
+          </article>
 
         </div>
+
+        <div class="works-head reveal">
+          <img class="works-sticker" src="assets/img/sticker-cartridge.png" width="240" height="254" loading="lazy" decoding="async" alt="" />
+          <h3 class="works-title" data-i18n="works.title">Karya Lain</h3>
+        </div>
+
+        <div class="work-wrap reveal">
+          <div class="work-parade" aria-hidden="true">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/scientist-crocodile-still.png" />
+              <img src="assets/img/scientist-crocodile.gif" width="544" height="128" loading="lazy" decoding="async" alt="" />
+            </picture>
+          </div>
+          <article class="work">
+            <div class="work-scene">
+              <img class="work-cover" src="assets/img/scientist-cover.webp" width="960" height="540" loading="lazy" decoding="async" alt="Layar judul game: ilmuwan berjas lab yang terkejut, dikelilingi mamut, ikan biru, dan katak hijau" data-i18n-alt="works.g2alt" />
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/scientist-animals-still.png" />
+                <img class="work-animals" src="assets/img/scientist-animals.gif" width="544" height="184" loading="lazy" decoding="async" alt="" />
+              </picture>
+            </div>
+            <div class="work-body">
+              <span class="card-kind" data-i18n="project.p1kind">Permainan</span>
+              <h4 class="work-title" lang="en">In Which a Scientist Gets Pushed in Time by His Innovation and Has to Trace Back with the Help of Evolution</h4>
+              <p class="card-desc" data-i18n="works.g2desc">
+                Kecelakaan di laboratorium melempar seorang ilmuwan jutaan tahun ke masa lalu dan mengubahnya menjadi ikan kecil. Untuk kembali ke masa depan, ia harus berevolusi menjadi hewan-hewan lain dalam platformer piksel 2D ini.
+              </p>
+              <p class="work-credit" data-i18n="works.g2credit">Karya tim untuk Gamevidia by Arkavidia 11.0. Program: Skylumi, Ayuma, krgtw. Aset 2D: Tamaeru, Riz.</p>
+              <ul class="tags">
+                <li>Platformer</li><li>2D</li><li>Pixel Art</li>
+              </ul>
+              <a class="card-link" href="https://arerumi.itch.io/in-which-a-scientist-gets-pushed-in-time-by-his-innovation-and-has-to-trace-back" target="_blank" rel="noopener">
+                <span data-i18n="works.link">Lihat di itch.io</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="work work-edu reveal">
+          <div class="work-shot">
+            <img src="assets/img/edu-games.webp" width="1000" height="562" loading="lazy" decoding="async" alt="Kolase game edukasi: SOLUS, Gelembung Ajaib, Tangkap Rasa, dan UNWRITTEN" data-i18n-alt="project.p7alt" />
+          </div>
+          <div class="work-body">
+            <span class="card-kind" data-i18n="project.p1kind">Permainan</span>
+            <h4 class="work-title" data-i18n="project.p7name">Game Edukasi</h4>
+            <p class="card-desc" data-i18n="project.p7desc">Kumpulan game edukasi 2D / 3D untuk web, desktop, dan mobile — dari kuis dan permainan motorik sampai RPG naratif dan game dengan Computer Vision.</p>
+            <ul class="tags">
+              <li>Godot</li><li>Unity</li><li>Phaser</li><li>Game Design</li><li>Computer Vision</li>
+            </ul>
+            <a class="card-link" href="games.html">
+              <span data-i18n="g.meta1">24 tangkapan layar</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="section" id="awards">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index" aria-hidden="true">03</span>
+          <span class="section-index" aria-hidden="true"><svg><use href="#i-star" /></svg><b>03</b></span>
           <h2 class="section-title" data-i18n="awards.title">Penghargaan &amp; Pencapaian</h2>
         </div>
 
-        <div class="award-grid">
+        <ul class="award-grid">
 
-          <article class="award reveal">
-            <span class="award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10.5 17h3"/></svg></span>
+          <li class="award award-win reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-trophy" /></svg>
             <div class="award-body">
-              <h3>2nd Place &mdash; GEMASTIK UI/UX</h3>
-              <p class="award-org">GEMASTIK 2025</p>
+              <h3 class="award-title"><span data-i18n="awards.second">Juara 2</span>&nbsp;&mdash; GEMASTIK UI/UX</h3>
+              <p class="award-org">GEMASTIK 2025 <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d1">Penghargaan juara 2 pada tim Pecah Telor. Sebagai tim support, bertanggung jawab atas pengembangan website dan 4 game di dalamnya.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10.5 17h3"/></svg></span>
+          <li class="award award-win reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-trophy" /></svg>
             <div class="award-body">
-              <h3>2nd Place &mdash; Capture The Flag</h3>
-              <p class="award-org">Laos Arena</p>
+              <h3 class="award-title"><span data-i18n="awards.second">Juara 2</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">Laos Arena <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d2">Penghargaan juara 2 pada tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10.5 17h3"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; LIDM ITDP</h3>
-              <p class="award-org">LIDM 2025</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; LIDM ITDP</h3>
+              <p class="award-org">LIDM 2025 <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d3">Menjadi finalis dalam kompetisi LIDM divisi ITDP bersama tim Pecah Telor.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10.5 17h3"/></svg></span>
+          <li class="award award-win reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-trophy" /></svg>
             <div class="award-body">
-              <h3>2nd Place &mdash; Data Mining</h3>
-              <p class="award-org">ITEC</p>
+              <h3 class="award-title"><span data-i18n="awards.second">Juara 2</span>&nbsp;&mdash; Data Mining</h3>
+              <p class="award-org">ITEC <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d4">Penghargaan juara 2 pada tim Bismillah kategori Data Mining.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6M10.5 17h3"/></svg></span>
+          <li class="award award-win reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-trophy" /></svg>
             <div class="award-body">
-              <h3>1st Runner Up &mdash; GameDev</h3>
-              <p class="award-org">Hology 7.0</p>
+              <h3 class="award-title"><span data-i18n="awards.runnerUp">Juara Harapan&nbsp;1</span>&nbsp;&mdash; GameDev</h3>
+              <p class="award-org">Hology 7.0 <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d5">Juara harapan pertama dalam kompetisi Game Development bersama tim Arerumi.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; GameDev</h3>
-              <p class="award-org">IT-Today</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; GameDev</h3>
+              <p class="award-org">IT-Today <span class="award-year">2024</span></p>
               <p class="award-desc" data-i18n="awards.d6">Menjadi finalis dalam kompetisi Game Development bersama tim Arerumi.</p>
             </div>
-            <span class="award-year">2024</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; Capture The Flag</h3>
-              <p class="award-org">Techcomfest 2026</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">Techcomfest 2026 <span class="award-year">2025</span></p>
               <p class="award-desc" data-i18n="awards.d7">Menjadi finalis Capture The Flag bersama tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2025</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; Capture The Flag</h3>
-              <p class="award-org">COMPFEST 17</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">COMPFEST 17 <span class="award-year">2025</span></p>
               <p class="award-desc" data-i18n="awards.d8">Menjadi finalis Capture The Flag bersama tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2025</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; Capture The Flag</h3>
-              <p class="award-org">The ACE 2025</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">The ACE 2025 <span class="award-year">2025</span></p>
               <p class="award-desc" data-i18n="awards.d9">Menjadi finalis Capture The Flag bersama tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2025</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; Capture The Flag</h3>
-              <p class="award-org">Techcomfest 2025</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">Techcomfest 2025 <span class="award-year">2025</span></p>
               <p class="award-desc" data-i18n="awards.d10">Menjadi finalis Capture The Flag bersama tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2025</span>
-          </article>
+          </li>
 
-          <article class="award reveal">
-            <span class="award-icon is-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M9 3h6l-1.8 5H10.8L9 3Z"/><path d="m12 12.6.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg></span>
+          <li class="award award-final reveal">
+            <svg class="award-icon" aria-hidden="true"><use href="#i-medal" /></svg>
             <div class="award-body">
-              <h3>Finalist &mdash; Capture The Flag</h3>
-              <p class="award-org">The ACE</p>
+              <h3 class="award-title"><span data-i18n="awards.finalist">Finalis</span>&nbsp;&mdash; Capture The Flag</h3>
+              <p class="award-org">The ACE <span class="award-year">2025</span></p>
               <p class="award-desc" data-i18n="awards.d11">Menjadi finalis Capture The Flag bersama tim Gedebog Pisang.</p>
             </div>
-            <span class="award-year">2025</span>
-          </article>
+          </li>
 
-        </div>
+          <li class="award-cat" aria-hidden="true">
+            <svg viewBox="0 0 240 150" stroke="#2A2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 148 20 56q0-13 11-6l24 18h50l24-18q11-7 11 6l-2 92Z" fill="#FFB3BC" />
+              <path d="M54 96q8-10 16 0m22 0q8-10 16 0M76 106q3 5 6 0 3 5 6 0" fill="none" /><ellipse cx="46" cy="108" rx="8" ry="5" fill="#FF7F9C" stroke="none" /><ellipse cx="115" cy="108" rx="8" ry="5" fill="#FF7F9C" stroke="none" />
+              <g transform="translate(-4 36)"><path d="M165 34h-18q0 28 22 30m34-30h18q0 28-22 30" fill="none" /><path d="M161 22h46v28q0 28-23 28t-23-28Z" fill="#FFD23F" /><path d="M184 78v18m-20 16q0-16 20-16t20 16Z" fill="#FF9F45" /><path d="M172 32v16" stroke="#FFF3BF" stroke-width="6" /></g>
+              <ellipse cx="150" cy="118" rx="17" ry="12" transform="rotate(-14 150 118)" fill="#FFB3BC" /><path d="m154 112 8-2m-6 9 8-2" stroke-width="3" />
+              <path d="M8 148h224M222 22v14m-7-7h14M146 18v12m-6-6h12" stroke-width="3.5" />
+            </svg>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section" id="experience">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index" aria-hidden="true">04</span>
+          <span class="section-index" aria-hidden="true"><svg><use href="#i-star" /></svg><b>04</b></span>
           <h2 class="section-title" data-i18n="exp.title">Pengalaman</h2>
         </div>
 
-        <ol class="timeline">
+        <ol class="exp-list">
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date" data-i18n="exp.now">Sekarang</span>
-              <h3>Delta Kreatif</h3>
-              <p class="timeline-loc" data-i18n="exp.locJember">Jember, Jawa Timur, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d1">Menjadi sistem administrator website dan jurnal di Delta Kreatif.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="34" height="14" rx="4" fill="#fff"/><rect x="7" y="25" width="34" height="14" rx="4" fill="#fff"/><path d="M14 14h.1M14 32h.1M22 14h12M22 32h12"/></svg></span>
+            <p class="exp-date" data-i18n="exp.now">Sekarang</p>
+            <div class="exp-card">
+              <h3 class="exp-title">Delta Kreatif</h3>
+              <p class="exp-loc" data-i18n="exp.locJember">Jember, Jawa Timur, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d1">Menjadi sistem administrator website dan jurnal di Delta Kreatif.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 &mdash; <span data-i18n="exp.now">Sekarang</span></span>
-              <h3 data-i18n="exp.t2">Penelitian &mdash; Lab Infrastruktur Teknologi</h3>
-              <p class="timeline-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d2">Sebagai asisten praktikum dan mengajar Sistem Operasi untuk lebih dari 70 mahasiswa, serta melakukan penelitian dosen.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6h10M21 6v13L9 37q-2 5 4 5h22q6 0 4-5L27 19V6" fill="#fff"/><path d="M15 30h18M21 36h.1M28 35h.1"/></svg></span>
+            <p class="exp-date">2024 &mdash; <span data-i18n="exp.now">Sekarang</span></p>
+            <div class="exp-card">
+              <h3 class="exp-title" data-i18n="exp.t2">Penelitian &mdash; Lab Infrastruktur Teknologi</h3>
+              <p class="exp-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d2">Asisten praktikum dan pengajar Sistem Operasi untuk lebih dari 70 mahasiswa, serta melakukan penelitian dosen.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 &mdash; <span data-i18n="exp.now">Sekarang</span></span>
-              <h3>Cybersecurity &mdash; UKM Linux and Open Source</h3>
-              <p class="timeline-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d3">Mengajar cybersecurity tentang game hacking kepada anggota internal UKM dan menjadi Ketua Pelaksana Pembinaan CTF.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 11c1 16-4 26-16 32C12 37 7 27 8 11Z" fill="#fff"/><path d="M18 22v-3q6-8 12 0v3M16 22h16v11H16Z"/></svg></span>
+            <p class="exp-date">2024 &mdash; <span data-i18n="exp.now">Sekarang</span></p>
+            <div class="exp-card">
+              <h3 class="exp-title">Cybersecurity &mdash; UKM Linux and Open Source</h3>
+              <p class="exp-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d3">Mengajar cybersecurity tentang game hacking kepada anggota internal UKM dan menjadi Ketua Pelaksana Pembinaan CTF.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">2023 &mdash; 2024</span>
-              <h3>Programmer &mdash; UKM Linux and Open Source</h3>
-              <p class="timeline-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d4">Membuat website UKM LAOS, mengajar Git kepada anggota internal UKM, dan menjadi Ketua Pelaksana Website Development Competition.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="6" fill="#fff"/><path d="M5 18h38M12 13h.1M18 13h.1M20 24l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+            <p class="exp-date">2023 &mdash; 2024</p>
+            <div class="exp-card">
+              <h3 class="exp-title">Programmer &mdash; UKM Linux and Open Source</h3>
+              <p class="exp-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d4">Membuat website UKM LAOS, mengajar Git kepada anggota internal UKM, dan menjadi Ketua Pelaksana Website Development Competition.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">2023 &mdash; <span data-i18n="exp.now">Sekarang</span></span>
-              <h3>Teknologi Informasi</h3>
-              <p class="timeline-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d5">Mahasiswa aktif Teknologi Informasi Universitas Jember.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 24 9l20 9-20 9Z" fill="#fff"/><path d="M12 22v11q12 8 24 0V22M44 18v13"/></svg></span>
+            <p class="exp-date">2023 &mdash; <span data-i18n="exp.now">Sekarang</span></p>
+            <div class="exp-card">
+              <h3 class="exp-title" data-i18n="exp.t5">Teknologi Informasi</h3>
+              <p class="exp-loc" data-i18n="exp.locUnej">Universitas Jember, Jawa Timur, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d5">Mahasiswa aktif Teknologi Informasi Universitas Jember.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">Jul 2020 &mdash; Jul 2023</span>
-              <h3>Seni Musik SMADA</h3>
-              <p class="timeline-loc">Bondowoso, <span data-i18n="exp.eastJava">Jawa Timur</span>, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d6">Kegiatan ekstrakurikuler musik, dengan peran sebagai music producer dan pianist.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 36V11l22-5v25" /><ellipse cx="12" cy="36" rx="6" ry="5" fill="#fff"/><ellipse cx="34" cy="31" rx="6" ry="5" fill="#fff"/><path d="m18 19 22-5"/></svg></span>
+            <p class="exp-date">Jul 2020 &mdash; Jul 2023</p>
+            <div class="exp-card">
+              <h3 class="exp-title">Seni Musik SMADA</h3>
+              <p class="exp-loc">Bondowoso, <span data-i18n="exp.eastJava">Jawa Timur</span>, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d6">Kegiatan ekstrakurikuler musik, dengan peran sebagai music producer dan pianist.</p>
             </div>
           </li>
 
-          <li class="timeline-item reveal">
-            <span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span>
-            <div class="timeline-content">
-              <span class="timeline-date">2020 &mdash; 2023</span>
-              <h3>SMAN 2 Bondowoso</h3>
-              <p class="timeline-loc">Bondowoso, <span data-i18n="exp.eastJava">Jawa Timur</span>, Indonesia</p>
-              <p class="timeline-desc" data-i18n="exp.d7">Menyelesaikan pendidikan menengah atas dengan prestasi yang baik.</p>
+          <li class="exp-item reveal">
+            <span class="exp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="#2A2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 41V22l18-11 18 11v19Z" fill="#fff"/><path d="M20 41V30h8v11M24 11V4h8v5h-8M13 28h.1M35 28h.1"/></svg></span>
+            <p class="exp-date">2020 &mdash; 2023</p>
+            <div class="exp-card">
+              <h3 class="exp-title">SMAN 2 Bondowoso</h3>
+              <p class="exp-loc">Bondowoso, <span data-i18n="exp.eastJava">Jawa Timur</span>, Indonesia</p>
+              <p class="exp-desc" data-i18n="exp.d7">Menyelesaikan pendidikan menengah atas dengan prestasi yang baik.</p>
             </div>
           </li>
 
@@ -429,32 +566,39 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index" aria-hidden="true">05</span>
+          <span class="section-index" aria-hidden="true"><svg><use href="#i-star" /></svg><b>05</b></span>
           <h2 class="section-title" data-i18n="contact.title">Mari Bekerja Sama</h2>
         </div>
 
         <div class="contact-panel reveal">
-          <p class="contact-text" data-i18n="contact.text">
-            Tertarik untuk berkolaborasi, atau sekadar ingin mengobrol? Saya selalu terbuka untuk proyek menarik dan kesempatan kerja sama yang menantang.
-          </p>
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:syahrafky@gmail.com">
-              <img src="src/contact/gmail.svg" alt="" aria-hidden="true" loading="lazy" />
-              <span>Email</span>
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/syahrial-rafky-599499296/" target="_blank" rel="noopener">
-              <img src="src/contact/linkedin.svg" alt="" aria-hidden="true" loading="lazy" />
-              <span>LinkedIn</span>
-            </a>
-            <a class="contact-link" href="https://github.com/SkyLumi" target="_blank" rel="noopener">
-              <img src="src/contact/github.svg" alt="" aria-hidden="true" loading="lazy" />
-              <span>GitHub</span>
-            </a>
-            <a class="contact-link" href="https://wa.me/6287766016220" target="_blank" rel="noopener">
-              <img src="src/contact/whatsapp.svg" alt="" aria-hidden="true" loading="lazy" />
-              <span>WhatsApp</span>
-            </a>
+          <div class="contact-main">
+            <p class="contact-text" data-i18n="contact.text">Tertarik untuk berkolaborasi, atau sekadar ingin mengobrol? Saya selalu terbuka untuk proyek menarik dan kesempatan kerja sama yang menantang.</p>
+            <ul class="contact-links">
+              <li><a class="contact-link" href="mailto:arerumie@gmail.com">
+                <img src="src/contact/gmail.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+                <span>Email</span>
+              </a></li>
+              <li><a class="contact-link" href="https://www.linkedin.com/in/syahrial-rafky-599499296/" target="_blank" rel="noopener">
+                <img src="src/contact/linkedin.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+                <span>LinkedIn</span>
+              </a></li>
+              <li><a class="contact-link" href="https://github.com/SkyLumi" target="_blank" rel="noopener">
+                <img src="src/contact/github.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+                <span>GitHub</span>
+              </a></li>
+              <li><a class="contact-link" href="https://wa.me/6287766016220" target="_blank" rel="noopener">
+                <img src="src/contact/whatsapp.svg" width="40" height="40" alt="" loading="lazy" decoding="async" />
+                <span>WhatsApp</span>
+              </a></li>
+            </ul>
           </div>
+          <svg class="contact-art" viewBox="0 0 300 250" stroke="#2A2140" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M40 116 150 34l110 82v110H40Z" fill="#FF9F45" />
+            <g class="contact-cat"><path d="M88 200 84 62q0-13 11-6l26 20h58l26-20q11-7 11 6l-4 138Z" fill="#FFB3BC" />
+            <path d="M118 108q8-10 16 0m32 0q8-10 16 0M144 118q3 5 6 0 3 5 6 0" fill="none" /><ellipse cx="108" cy="120" rx="8" ry="5" fill="#FF7F9C" stroke="none" /><ellipse cx="192" cy="120" rx="8" ry="5" fill="#FF7F9C" stroke="none" /></g>
+            <path d="M40 116v104q0 10 10 10h200q10 0 10-10V116l-110 72Z" fill="#FFFDF6" /><path d="m44 226 76-58m136 58-76-58" fill="none" />
+            <path d="M150 214c-24-14-16-30-6-28q5 1 6 7 1-6 6-7c10-2 18 14-6 28Z" fill="#FF8FB8" />
+          </svg>
         </div>
       </div>
     </section>
@@ -463,8 +607,32 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-name">Syahrial Rafky <span class="footer-alias">&mdash; SkyLumi</span></span>
-      <span class="footer-copy">&copy; <span id="year">2026</span> Syahrial Rafky &middot; <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span></span>
+      <svg class="nap" viewBox="0 0 280 170" stroke="#2A2140" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M60 158C20 158 28 84 110 78c70-6 132 14 136 80Z" fill="#FFB3BC" /><path d="M150 82l4 20m20-16 1 20m22-12-3 18" stroke="#FF7F9C" stroke-width="7" />
+        <path d="M246 158c10-34-34-34-60-18-20 12-40 10-52 4" fill="none" stroke-width="26" /><path d="M246 158c10-34-34-34-60-18-20 12-40 10-52 4" fill="none" stroke="#FFB3BC" stroke-width="17" />
+        <path d="M24 102 26 66q1-9 9-4l16 12h30l16-12q8-5 9 4l2 36c8 44-18 56-42 56s-50-12-42-56Z" fill="#FFB3BC" />
+        <path d="M40 112q7 8 14 0m24 0q7 8 14 0M58 128q4 5 8 0 4 5 8 0" fill="none" stroke-width="4" /><ellipse cx="38" cy="126" rx="7" ry="4" fill="#FF7F9C" stroke="none" /><ellipse cx="94" cy="126" rx="7" ry="4" fill="#FF7F9C" stroke="none" />
+        <g class="zzz" fill="none"><path d="M118 50h14l-14 16h14" /><path d="M146 18h20l-20 22h20" /></g>
+      </svg>
+      <div class="footer-main reveal">
+        <h2 class="footer-title" data-i18n="footer.title">Mari membangun sesuatu.</h2>
+        <p class="footer-text" data-i18n="footer.text">Terbuka untuk kolaborasi di bidang pengembangan game, web, dan riset.</p>
+      </div>
+      <div class="footer-meta reveal">
+        <a class="footer-link" href="mailto:arerumie@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          <span>arerumie@gmail.com</span>
+        </a>
+        <a class="footer-link" href="https://arerumi.itch.io/solus" target="_blank" rel="noopener">
+          <img class="footer-logo" src="assets/img/arerumi-logo.webp" width="165" height="120" alt="" />
+          <span>arerumi</span>
+        </a>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span id="year">2026</span> Syahrial Rafky</span>
+        <span class="footer-dot" aria-hidden="true">&middot;</span>
+        <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span>
+      </div>
     </div>
   </footer>
 
